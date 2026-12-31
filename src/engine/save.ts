@@ -39,3 +39,14 @@ export function clearSave(): void {
     /* ignore */
   }
 }
+
+/** 坏档不直接删：先转存到备份键，再清掉主档 */
+export function backupBadSave(): void {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) localStorage.setItem(KEY + '-bad', raw);
+  } catch {
+    /* ignore */
+  }
+  clearSave();
+}

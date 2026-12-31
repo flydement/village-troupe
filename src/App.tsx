@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { type Action, reduce } from './engine/actions';
 import { isMarketDay } from './engine/calendar';
 import { createGame } from './engine/day';
-import { clearSave, hasSave, loadGame, saveGame } from './engine/save';
+import { backupBadSave, clearSave, hasSave, loadGame, saveGame } from './engine/save';
 import type { GameState } from './engine/types';
 import { Board } from './ui/Board';
 import { type TabId, GameCtx } from './ui/context';
@@ -96,7 +96,7 @@ export default function App() {
           const s = loadGame();
           if (s) begin(s);
           else {
-            clearSave();
+            backupBadSave();
             begin(createGame());
           }
         }}
